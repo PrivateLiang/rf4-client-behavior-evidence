@@ -1,0 +1,30 @@
+{
+  "id": "C02",
+  "domain": "data",
+  "title": "装备强度更新与版本刷新",
+  "status": "verified",
+  "grade": "fact",
+  "client_version": "4.0.25034",
+  "community_baseline": "OpenFisherCommunity/rf4_server_simulator@42e977c0409589a579d1bb22321291a7ddcc4c0a",
+  "question": "服务端下发新强度后，客户端在什么条件下才会使用新值",
+  "result": "客户端按物品配置的 csCreated 版本比较；同版本或更低版本跳过刷新，更高版本才替换配置并通知已装组件",
+  "decisive_test": "成品前导强度 12 -> 6：同版本仍用 12；版本加一使用 6；重复同一新版本不重复刷新",
+  "negative_controls": [
+    "只改字段不递增版本，客户端不刷新",
+    "库存或独立零件显示新值，不等于在手轮已换配置",
+    "重复同一新版本不会无限刷新"
+  ],
+  "server_implication": "服务端在磨损、修理、换件和断件回包路径中，需要同时检查字段和版本；当前搏鱼要使用新值，需要确认整轮配置已刷新",
+  "limitations": [
+    "未证明官方服务端在搏鱼中立即推送还是等结算",
+    "未覆盖所有物品类别的版本字段",
+    "修理、迁移等其他更新入口未逐项覆盖",
+    "版本规则只在已验证的 4/22 同标识更新路径上成立"
+  ],
+  "related_issues": [
+    "#153"
+  ],
+  "fixtures": [
+    "fixtures/C02-gear-version/cases.json"
+  ]
+}

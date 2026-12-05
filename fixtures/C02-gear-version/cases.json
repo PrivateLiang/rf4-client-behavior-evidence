@@ -1,0 +1,41 @@
+{
+  "claim": "C02",
+  "client_version": "4.0.25034",
+  "synthetic": true,
+  "initial": {
+    "leader_strength": 12.0,
+    "washer_force": 9.0
+  },
+  "cases": [
+    {
+      "name": "same-version",
+      "incoming": {"leader_strength": 6.0, "version_delta": 0},
+      "expected": {"leader_strength": 12.0, "component_refresh": false}
+    },
+    {
+      "name": "older-version",
+      "incoming": {"leader_strength": 6.0, "version_delta": -1},
+      "expected": {"leader_strength": 12.0, "component_refresh": false}
+    },
+    {
+      "name": "newer-version",
+      "incoming": {"leader_strength": 6.0, "version_delta": 1},
+      "expected": {"leader_strength": 6.0, "component_refresh": true}
+    },
+    {
+      "name": "newer-repeat",
+      "incoming": {"leader_strength": 6.0, "version_delta": 1, "repeat": true},
+      "expected": {"leader_strength": 6.0, "component_refresh": false}
+    },
+    {
+      "name": "bare-washer-newer",
+      "incoming": {"washer_force": 4.5, "version_delta": 1, "whole_reel": false},
+      "expected": {"installed_washer_force": 9.0, "component_refresh": false}
+    },
+    {
+      "name": "whole-reel-newer",
+      "incoming": {"washer_force": 4.5, "version_delta": 1, "whole_reel": true},
+      "expected": {"installed_washer_force": 4.5, "component_refresh": true}
+    }
+  ]
+}

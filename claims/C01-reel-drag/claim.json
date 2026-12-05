@@ -1,0 +1,31 @@
+{
+  "id": "C01",
+  "domain": "mechanics",
+  "title": "鱼轮普通泄力、末档和超载",
+  "status": "verified",
+  "grade": "fact",
+  "client_version": "4.0.25034",
+  "community_baseline": "OpenFisherCommunity/rf4_server_simulator@42e977c0409589a579d1bb22321291a7ddcc4c0a",
+  "question": "普通档怎样随档位变化，末档和轮体超载是不是同一个数",
+  "result": "普通档是 1 + (满档值 - 1) * (UI 档位 / 29)^1.5；末档写 FP32 最大有限值并关闭普通放线；轮体超载另读独立阈值",
+  "decisive_test": "满档 300 的合成输入下，UI 15 为 112.22721，线性分档为 155.17；UI 28 为 284.66858；UI 29 为 300",
+  "negative_controls": [
+    "只测 UI 29 无法区分线性与 1.5 次方曲线",
+    "末档的大数不能当轮体承重",
+    "负载等于门槛时响应为 0，必须超过才产生正响应",
+    "把摩擦片原值直接填 300 而不是 30 × 10，会得到 1116.62，说明满档值是派生量"
+  ],
+  "server_implication": "当前社区对照提交的普通档为 BaseDragKg * (setting+1)/29 * BearingFactor，与客户端中档曲线不同；该差异影响模拟器估算的磨损/放线，但不能直接推出官服规则",
+  "limitations": [
+    "未证明官方服务端使用同一曲线",
+    "未证明实际出线中轴承的影响",
+    "合成满档 300 不是具体装备的实测额定值",
+    "其他轮型和热状态未逐项覆盖"
+  ],
+  "related_issues": [
+    "#402"
+  ],
+  "fixtures": [
+    "fixtures/C01-reel-drag/cases.json"
+  ]
+}

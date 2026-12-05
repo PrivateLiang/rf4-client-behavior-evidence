@@ -1,0 +1,22 @@
+{
+  "claim": "C03",
+  "client_version": "4.0.25034",
+  "synthetic": true,
+  "cases": [
+    {
+      "name": "break-then-end",
+      "events": ["break", "end-cast"],
+      "expected": {"equipment_changed": true, "xp_granted": false, "kept": false}
+    },
+    {
+      "name": "end-then-late-break",
+      "events": ["end-cast", "break", "keep"],
+      "expected": {"equipment_changed": false, "xp_granted": true, "kept": true}
+    },
+    {
+      "name": "receipt-failure",
+      "events": ["end-cast-failed", "break"],
+      "expected": {"receipt": false, "xp_granted": false, "fish_pending": true}
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RF4 client behavior claim",
+  "type": "object",
+  "required": ["id", "domain", "title", "status", "grade", "client_version", "question", "result", "limitations"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^C[0-9]{2}$"
+    },
+    "domain": {
+      "enum": ["mechanics", "protocol", "data", "state", "boundary", "verification"]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": ["draft", "observed", "verified", "server-relevant", "retired"]
+    },
+    "grade": {
+      "enum": ["fact", "inference", "hypothesis"]
+    },
+    "client_version": {
+      "type": "string"
+    },
+    "community_baseline": {
+      "type": "string"
+    },
+    "question": {
+      "type": "string"
+    },
+    "result": {
+      "type": "string"
+    },
+    "decisive_test": {
+      "type": "string"
+    },
+    "negative_controls": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "server_implication": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "related_issues": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "fixtures": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  }
+}

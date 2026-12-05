@@ -1,0 +1,46 @@
+{
+  "claim": "C01",
+  "client_version": "4.0.25034",
+  "synthetic": true,
+  "full_scale": 300.0,
+  "full_scale_source": {
+    "washer_raw": 30.0,
+    "runtime_scale": 10.0,
+    "formula": "max(1, washer_raw * runtime_scale)"
+  },
+  "normal_curve": {
+    "formula": "1 + (full_scale - 1) * (ui_tier / 29)^1.5",
+    "tier_domain": [1, 29],
+    "cases": [
+      {"ui_tier": 1, "expected": 2.91458},
+      {"ui_tier": 15, "expected": 112.22721},
+      {"ui_tier": 28, "expected": 284.66858},
+      {"ui_tier": 29, "expected": 300.0}
+    ]
+  },
+  "top_tier": {
+    "ui_tier": 30,
+    "expected": "max_finite_f32",
+    "normal_drag_response": 0.0
+  },
+  "thermal_correction": {
+    "base": 300.0,
+    "cases": [
+      {"input": 0.0, "expected": 300.0},
+      {"input": 0.5, "expected": 292.5},
+      {"input": 1.0, "expected": 285.0}
+    ]
+  },
+  "load_response": {
+    "base": 300.0,
+    "thermal_input": 0.0,
+    "runtime_scale": 10.0,
+    "conversion_input": 1.0,
+    "response_unit": "instantaneous_load_response_not_line_out_meters",
+    "cases": [
+      {"load": 299.0, "expected": 0.0},
+      {"load": 300.0, "expected": 0.0},
+      {"load": 301.0, "expected": 0.49020}
+    ]
+  }
+}
